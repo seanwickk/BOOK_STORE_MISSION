@@ -22,11 +22,10 @@ class Book_Smart:
     for, not more and not less.
     """
 
-    def __init__(self,commands,item,quantity,category):
+    def __init__(self,commands,item,quantity):
         self.commands = commands
         self.item = item  
-        self.quantity = quantity
-        self.category = category # Each required field list on Bookstore/.txt_FILE
+        self.quantity = quantity # Each required field list on Bookstore/.txt_FILE
 
 
 
@@ -39,7 +38,7 @@ class Book_Smart:
 
 
 
-book_watch = Book_Smart("ADD", "RISE and fallen", 5, "Gothic")
+book_watch = Book_Smart("ADD", "RISE and fallen", 5,)
 
 print( "Is this book low on stock?", (book_watch.is_low_stock()), "!")
 
@@ -54,65 +53,61 @@ print(read_batch_file("bookstore_transactions.txt"))
 
 
 
-
 def validate_line(line):
-    """ Validating list since edge cases errors"""
-    """TODO: write your own docstring. What makes an ADD, REMOVE, or
-    SEARCH line valid? What do you return for a valid line, and what for
-    an invalid one?"""
+    """ Validating list for edge cases errors"""
+
     parts = line.strip().split()
 
-    if not parts:
-        return False
-    commands = parts[0]
+    if not parts or not parts[0]:
+        return False, "Empty space"
+    commands = parts.upper[0]
 ######ADD######
     if commands == "ADD":
         if len(parts) != 4:
             return False, "False field amount"
         try: 
-            if parts[2].isdigit:
-                return None
-        except:
-            KeyError
-            return "String formatting is invalid retry"
+            amount = int(parts[2])
+            
+        except ValueError:
+            return False, "String formatting is invalid retry"
+            
+            
+        if amount <=0:
+            return  False, "value Error amount can not be negative"
+        return True, parts
 #####REMOVE#####
     if commands == "REMOVE":
         if len(parts) != 3:
             return False, "False field amount"
         try: 
-            if parts[2].isdigit:
-                return None
-        except:
-            KeyError 
-            return "String formatting is invalid retry"
-        if parts[2] <=100:
-            return  False, "key Error amount can not be negative"
+            amount = int(parts[2])
+            
+        except ValueError:
+            return False, "String formatting is invalid retry"
+            
+            
+        if amount <=0:
+            return  False, "value Error amount can not be negative"
+        return True, parts
+    
 
 #####SEARCH#####
     if commands == "SEARCH":
         if len(parts) != 2:
             return False, "False field amount"
+        return True, parts
         
-#### Missed key value ###
-
-
-    
-        
-        
-
-
-
-
-
-           
     
 
-    # TODO: implement. One choice worth making on purpose: a quantity can
-    # be present but not a number ("five"). Wrap int(quantity) in a
-    # try/except ValueError. That asks Python "did this work?" instead
-    # of trying to predict every way it could fail.
-    pass
 
+print(validate_line("SEARCH FOOD"))
+print(validate_line("SEARCH FIVE 5"))
+print(validate_line("ADD Dracula 14 Gothic"))
+print(validate_line("REMOVE Wuthering_Heights 2 classic"))
+print(validate_line("REMOVE Great_Expectations 9"))
+
+
+'''
 
 def process_transactions(lines):
     """TODO: write your own docstring."""
@@ -144,7 +139,8 @@ def print_summary(items):
 
 
 # TODO: point this at the data file for the scenario you chose.
-lines = read_batch_file("data/____________.txt")
+lines = read_batch_file("starter/bookstore_transactions.txt")
 items = process_transactions(lines)
 print_summary(items)
 export_to_json(items)
+'''
