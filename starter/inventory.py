@@ -60,7 +60,7 @@ def validate_line(line):
 
     if not parts or not parts[0]:
         return False, "Empty space"
-    commands = parts.upper[0]
+    commands = parts[0]
 ######ADD######
     if commands == "ADD":
         if len(parts) != 4:
