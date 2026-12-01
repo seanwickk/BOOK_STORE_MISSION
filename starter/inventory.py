@@ -65,7 +65,7 @@ def validate_line(line):
             
             
         if amount <= 0 or amount >= 100:
-            return  False, "value Error amount can not be negative"
+            return  False, "value must be between 0, 99"
         return True, parts
 #####REMOVE#####
     if commands == "REMOVE":
@@ -79,7 +79,7 @@ def validate_line(line):
             
             
         if amount <= 0 or amount >= 100:
-            return  False, "value Error amount can not be negative"
+            return  False, "value must be between 0, 99"
         return True, parts
 
 
