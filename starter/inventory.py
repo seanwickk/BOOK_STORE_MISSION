@@ -22,10 +22,11 @@ class Book_Smart:
     for, not more and not less.
     """
 
-    def __init__(self,commands,item,quantity):
+    def __init__(self,commands,item,quantity,category):
         self.commands = commands
         self.item = item  
-        self.quantity = quantity # Each required field list on Bookstore/.txt_FILE
+        self.quantity = quantity
+        self.category = category # Each required field list on Bookstore/.txt_FILE
 
 
 
@@ -38,7 +39,7 @@ class Book_Smart:
 
 
 
-book_watch = Book_Smart("ADD", "RISE and fallen", 5,)
+book_watch = Book_Smart("ADD", "RISE and fallen", 5, "Classic")
 
 print( "Is this book low on stock?", (book_watch.is_low_stock()), "!")
 
@@ -89,7 +90,7 @@ def validate_line(line):
         if amount <=0:
             return  False, "value Error amount can not be negative"
         return True, parts
-    
+    return False, "invalid commands"
 
 #####SEARCH#####
     if commands == "SEARCH":
@@ -106,11 +107,29 @@ print(validate_line("ADD Dracula 14 Gothic"))
 print(validate_line("REMOVE Wuthering_Heights 2 classic"))
 print(validate_line("REMOVE Great_Expectations 9"))
 
-
 '''
+
 
 def process_transactions(lines):
     """TODO: write your own docstring."""
+    items = []
+    for line in lines:
+        valid, results = validate_line(line)
+        if not valid:
+            print (f' skipping {line.strip()}, {results}')
+            continue
+
+        command = results[0]
+        title = results[1]
+        book = find_item(items, title)
+
+        if command == "ADD":
+
+
+        
+            
+    
+
     # TODO: implement. Loop over the lines, apply each valid one to your
     # collection of items, and print a specific message for each line
     # you skip. Return the collection at the end. The full inventory
@@ -120,8 +139,11 @@ def process_transactions(lines):
 
 def find_item(items, name):
     """TODO: write your own docstring."""
+    for books in items:
+        if self.name.lower() == name.lower():
+
     # TODO: implement
-    pass
+    
 
 
 def export_to_json(items, filepath="inventory.json"):
