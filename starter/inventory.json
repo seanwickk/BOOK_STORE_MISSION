@@ -1,0 +1,132 @@
+[
+    {
+        "item": "Moby-Dick",
+        "quantity": 87,
+        "category": "Adventure"
+    },
+    {
+        "item": "Treasure Island",
+        "quantity": 56,
+        "category": "Adventure"
+    },
+    {
+        "item": "The Adventures of Tom Sawyer",
+        "quantity": 53,
+        "category": "Adventure"
+    },
+    {
+        "item": "A Tale of Two Cities",
+        "quantity": 75,
+        "category": "Classic"
+    },
+    {
+        "item": "Little Women",
+        "quantity": 19,
+        "category": "Classic"
+    },
+    {
+        "item": "War and Peace",
+        "quantity": 0,
+        "category": "Classic"
+    },
+    {
+        "item": "The Odyssey",
+        "quantity": 101,
+        "category": "Classic"
+    },
+    {
+        "item": "Great Expectations",
+        "quantity": 35,
+        "category": "Classic"
+    },
+    {
+        "item": "Anna Karenina",
+        "quantity": 121,
+        "category": "Classic"
+    },
+    {
+        "item": "Middlemarch",
+        "quantity": 60,
+        "category": "Classic"
+    },
+    {
+        "item": "Dubliners",
+        "quantity": 61,
+        "category": "Classic"
+    },
+    {
+        "item": "Heart of Darkness",
+        "quantity": 83,
+        "category": "Classic"
+    },
+    {
+        "item": "Alice's Adventures in Wonderland",
+        "quantity": 78,
+        "category": "Fantasy"
+    },
+    {
+        "item": "Frankenstein",
+        "quantity": 60,
+        "category": "Gothic"
+    },
+    {
+        "item": "Dracula",
+        "quantity": 47,
+        "category": "Gothic"
+    },
+    {
+        "item": "Wuthering Heights",
+        "quantity": 97,
+        "category": "Gothic"
+    },
+    {
+        "item": "The Picture of Dorian Gray",
+        "quantity": 19,
+        "category": "Gothic"
+    },
+    {
+        "item": "The Turn of the Screw",
+        "quantity": 81,
+        "category": "Gothic"
+    },
+    {
+        "item": "The Adventures of Sherlock Holmes",
+        "quantity": 140,
+        "category": "Mystery"
+    },
+    {
+        "item": "Pride and Prejudice",
+        "quantity": 59,
+        "category": "Romance"
+    },
+    {
+        "item": "Jane Eyre",
+        "quantity": 73,
+        "category": "Romance"
+    },
+    {
+        "item": "Emma",
+        "quantity": 45,
+        "category": "Romance"
+    },
+    {
+        "item": "The Time Machine",
+        "quantity": 88,
+        "category": "Science Fiction"
+    },
+    {
+        "item": "The War of the Worlds",
+        "quantity": 87,
+        "category": "Science Fiction"
+    },
+    {
+        "item": "Twenty Thousand Leagues Under the Sea",
+        "quantity": 12,
+        "category": "Science Fiction"
+    },
+    {
+        "item": "  The War of the Worlds  ",
+        "quantity": 7,
+        "category": "Science Fiction"
+    }
+]

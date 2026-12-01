@@ -9,16 +9,15 @@ Run it from your repo's top folder (not from inside this folder):
     python3 starter/inventory.py
 Before your final push you'll rename this folder to analysis/.
 """
+import json
 
 
 
 
+class Book_item:
+    """ Represent a book in the bookstore inventory """
+    def __init__(self,item,quantity,category):
 
-class Book_Smart:
-    """ Classification of my book"""
-
-    def __init__(self,commands,item,quantity,category):
-        self.commands = commands
         self.item = item  
         self.quantity = quantity
         self.category = category # Each required field list on Bookstore/.txt_FILE
@@ -34,10 +33,6 @@ class Book_Smart:
 
 
 
-book_watch = Book_Smart("ADD", "RISE and fallen", 5, "Classic")
-
-print( "Is this book low on stock?", (book_watch.is_low_stock()), "!")
-
 def read_batch_file(filepath):
     '''Creating list for txt.file'''
     with open(filepath) as f:
@@ -50,7 +45,7 @@ print(read_batch_file("bookstore_transactions.txt"))
 
 
 def validate_line(line):
-    """ Validating list for edge cases errors"""
+    """ Validating list for edge case errors to allow proper management of items"""
 
     parts = line.strip().split(",")
 
@@ -68,7 +63,7 @@ def validate_line(line):
             return False, "String formatting is invalid retry"
             
             
-        if amount >=100:
+        if amount <= 0 or amount >= 100:
             return  False, "value Error amount can not be negative"
         return True, parts
 #####REMOVE#####
@@ -82,7 +77,7 @@ def validate_line(line):
             return False, "String formatting is invalid retry"
             
             
-        if amount >=100:
+        if amount <= 0 or amount >= 100:
             return  False, "value Error amount can not be negative"
         return True, parts
 
@@ -106,7 +101,8 @@ print(validate_line("REMOVE,Great_Expectations,9"))
 
 
 def process_transactions(lines):
-    """TODO: write your own docstring."""
+    """Process validated transaction lines to 
+    update the inventory list and skip invalid entries."""
     items = []
     for line in lines:
         valid, results = validate_line(line)
@@ -119,25 +115,25 @@ def process_transactions(lines):
         book = find_item(items, title)
 
         if command == "ADD":
-            title = results[1]
-            amount = int(results[2])
+            item = results[1]
+            quantity = int(results[2])
             category = results[3]
             if book is None:
-                items.append(Book_Smart(title,amount,category))
+                items.append(Book_item(item,quantity,category))
 
             else:
-                book.quantity += amount
+                book.quantity += quantity
 
         elif command == "REMOVE":
-            title = results[1]
-            amount = int(results[2])
+            item = results[1]
+            quantity = int(results[2])
             if book is None:
                 print("Currently not in ownership of product")
             else:
-                if amount > book.quantity:
+                if quantity > book.quantity:
                     print("Value higher than item in stock")
                 else:
-                    book.quantity -= amount
+                    book.quantity -= quantity
 
         elif command == "SEARCH":
             title = results[1]
@@ -153,39 +149,51 @@ def process_transactions(lines):
             
     
 
-    # TODO: implement. Loop over the lines, apply each valid one to your
-    # collection of items, and print a specific message for each line
-    # you skip. Return the collection at the end. The full inventory
-    # printout is print_summary's job, not this function's.
-    
+
 
 
 def find_item(items, name):
-    """ Searching through items to find a current item based off name"""
+    """ Searching through items to find a current item based off name and returns book"""
     for book in items:
         if book.item.lower() == name.lower(): 
             return book
     return None
     
 
-'''
-def export_to_json(items, filepath="inventory.json"):
-    """TODO: write your own docstring. json.dump can't write your objects
-    directly, so turn each one into a dict first."""
-    # TODO: implement
-    pass
 
+def export_to_json(items, filepath="inventory.json"):
+    """ Convert the list of book objects into dictionaries and 
+    save them to a JSON file."""
+    items_list = []
+
+    for book in items:
+        book_dict = {
+            "item" : book.item,
+            "quantity": book.quantity, 
+            "category": book.category
+            }
+        items_list.append(book_dict)
+
+    with open(filepath, "w") as f:
+        json.dump(items_list, f, indent= 4)
 
 def print_summary(items):
-    """TODO: write your own docstring."""
-    # TODO: implement. This one only prints, so it doesn't need to return
-    # anything.
-    pass
+    """Display the final bookstore inventory and flag any books that are low on stock."""
+    print("\n--- BOOKSTORE INVENTORY SUMMARY ---")
+
+    if not items:
+        print("Inventory is currently empty.")
+        return
+
+    for book in items:
+        if book.is_low_stock():
+            print(f"{book.item} ({book.category}): {book.quantity} in stock [LOW STOCK!]")
+        else:
+            print(f"{book.item} ({book.category}): {book.quantity} in stock")
 
 
-# TODO: point this at the data file for the scenario you chose.
-lines = read_batch_file("starter/bookstore_transactions.txt")
+lines = read_batch_file("bookstore_transactions.txt")
 items = process_transactions(lines)
+items = sorted(items, key=lambda book: book.category)
 print_summary(items)
 export_to_json(items)
-'''
