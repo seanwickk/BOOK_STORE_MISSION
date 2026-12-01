@@ -33,9 +33,10 @@
 > `data/SOURCE.md` for the full list of edge-case types. You need at
 > least 3 different types.
 
-1. _TODO_
-2. _TODO_
-3. _TODO_
+1. line 177, ADD,Little Women,five,Classic
+2. line 254 REMOVE,Alice's Adventures in Wonderland,9999
+3. line 58 empty row
+ - For both for edge cases my code shall ignore or implement what is causing the error.
 
 ## Function scope
 
