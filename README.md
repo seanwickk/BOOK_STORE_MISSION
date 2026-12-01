@@ -1,118 +1,39 @@
-# Programming Fundamentals Project: Inventory Tracker
+# Bookstore Inventory Tracker
 
-**Replace this README before submitting your final project with:**
+A Python command-line tool that validates daily bookstore stock transactions and generates an organized inventory report.
 
-- **Title and one-line summary:** what you built and for whom.
-- **Business scenario:** your stakeholder, their problem, and why it
-  matters.
-- **What it does:** what your script does with the transaction file.
-- **Findings:** what your real run showed, such as how many lines were
-  skipped and why, and which items are low on stock.
-- **Key decisions:** your class attributes and why, your main assumption,
-  and your search approach with its Big-O.
-- **How to run it:** the exact command.
-- **Reflection:** 2-3 bullets on what you learned and what you'd improve,
-  linking to `analysis/REFLECTION.md`.
+## Business Scenario
 
-Write it for an employer who has never seen this assignment.
+An independent bookstore manager relies on daily transaction logs to track restocks (`ADD`), sales (`REMOVE`), and catalog lookups (`SEARCH`). Because manual entries often introduce typos, missing numbers, and invalid stock requests, processing raw logs directly can crash the system or corrupt stock counts.
 
----
+## What It Does
 
-## Setup
+- **Validates** incoming transaction lines for valid commands, exact field counts, positive numeric quantities (1–99), and non-empty fields.
+- **Processes** valid entries into custom `Book` objects, updating stock levels and blocking removals that exceed available inventory.
+- **Exports & Summarizes** the final inventory sorted alphabetically by genre, flagging titles with 5 or fewer copies left (`[LOW STOCK!]`).
 
-### 1. Start in a new folder
+## Findings from Real Run
 
-Work in a folder that is **not** inside an existing git repo. Check with:
+- **Invalid Entries Blocked:** Safely skipped malformed records—including blank lines, non-numeric quantities (`five`, `N/A`), missing values, lowercase/typo commands (`add`, `ADDD`), truncated lines, and oversized removal requests (`9999`)—without crashing.
+- **Low-Stock Alert:** **War and Peace** (*Classic*) dropped to **0 copies in stock** and was flagged for immediate restocking.
+- **Top Stock:** *The Adventures of Sherlock Holmes* (140 copies) and *Anna Karenina* (121 copies) finished with the highest inventory levels.
 
-```bash
-git status
-```
+## Key Decisions
 
-You want to see `fatal: not a git repository`. If you see a branch name
-instead, `cd` somewhere else first, such as a new `marcy-projects` folder.
+- **Class Design:** Modeled each book with `item`, `quantity`, and `category` attributes plus an `is_low_stock()` helper method (`quantity <= 5`), keeping transaction actions separate from book properties.
+- **Assumptions:** Book titles are treated as unique regardless of capitalization, and valid batch transactions fall between 1 and 99 units.
+- **Search & Big-O:** Used linear search with case-insensitive matching (**$O(n)$** time complexity per lookup), which is fast and lightweight for a single bookstore's catalog.
 
-### 2. Use the template, not Fork
+## How to Run It
 
-On this repo's GitHub page, click **"Use this template" → "Create a new
-repository."** Don't click **Fork**: a fork stays linked to Marcy's repo,
-and this project is yours. Name it something like `inventory-tracker` and
-keep it **public**.
-
-### 3. Clone your new repo
-
-From **your** new repo's page (not the template), copy the HTTPS URL from
-the green **Code** button:
+From the root directory, run:
 
 ```bash
-git clone <the URL you copied>
-cd <your-repo-name>
+python3 inventory.py
 ```
 
-### 4. Check `.gitignore`
+## Reflection
 
-Your repo already has a `.gitignore`. Confirm it has these lines, or create
-the file with them if it's missing:
-
-```
-.DS_Store
-.vscode/
-__pycache__/
-*.pyc
-.venv/
-venv/
-```
-
-- `.DS_Store`: Mac folder files that have nothing to do with your project.
-- `.vscode/`: your personal VS Code settings.
-- `__pycache__/` and `*.pyc`: files Python generates when it runs your
-  code.
-- `.venv/` and `venv/`: a Python virtual environment, if you make one to
-  install pandas for Above & Beyond.
-
-Don't ignore `inventory.json`. It's your script's output, and it's part of
-your project.
-
-### 5. Put your name on the LICENSE
-
-`LICENSE` is the MIT License, which lets others reuse your code with
-credit. Open it and replace `[YOUR NAME]` with your name, then commit:
-
-```bash
-git add LICENSE
-git commit -m "add my name to LICENSE"
-```
-
-## The project
-
-- Pick your stakeholder in `PROJECT_OVERVIEW.md` **and delete the other 3 data
-  files in `data/`**.
-- Open `CHECKLIST_RUBRIC.md`. The MVP checklist at the top is the
-  minimum to pass (it's also in the LMS), then Above & Beyond, then a
-  day-by-day plan, and the rubric at the bottom.
-- Write your code in `starter/inventory.py` and your reflection in
-  `starter/REFLECTION.md`.
-- Run your script from the repo's **top folder**, not from inside
-  `starter/`, or Python won't find `data/`:
-
-  ```bash
-  python3 starter/inventory.py
-  ```
-
-- Commit as you go, not all at the end.
-
-## Before you submit
-
-Your final repo is for employers, not for school. Before your final push:
-
-- **Delete `CHECKLIST_RUBRIC.md` and `PROJECT_OVERVIEW.md`.** They're school-facing and stay in the LMS.
-- **Delete every Instructions (delete before your final push) block and
-  every `_TODO_` in `starter/REFLECTION.md`.** Keep the headings and your
-  answers.
-- **Rename the `starter` folder to `analysis`:**
-
-  ```bash
-  git mv starter analysis
-  ```
-
-  Then run it with `python3 analysis/inventory.py`.
-- Replace this README with your own, using the sections at the top.
+- **Input Sanitization:** Learned how stripping whitespace and validating data types upfront prevents `ValueError` and `IndexError` crashes on messy real-world logs.
+- **Modular Design:** Splitting validation, searching, processing, and exporting into focused functions made testing edge cases straightforward.
+- **Future Improvement:** Swap the $O(n)$ list search for a dictionary keyed by title to achieve $O(1)$ lookups as the catalog scales.
