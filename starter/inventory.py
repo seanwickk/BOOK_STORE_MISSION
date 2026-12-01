@@ -25,10 +25,11 @@ class Book_item:
 
 
     def is_low_stock(self):
+        """ Evaluating Notable Low Book Stock"""
         if self.quantity <= 5:
             return True
         return False
-        """ Evaluating Notable Low Book Stock"""
+
 
 
 
