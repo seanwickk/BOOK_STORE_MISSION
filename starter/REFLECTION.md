@@ -1,100 +1,64 @@
-# Written Reflection
+**Written Reflection**
 
-> **Instructions (delete before your final push):** this file has six
-> required sections. Fill each one in based on what you actually built,
-> not a generic textbook answer. Every block like this one, starting with
-> **Instructions (delete before your final push)**, is guidance from us.
-> **Delete each one, and every `_TODO_`, once you've written your
-> answer.** Keep the `##` headings and your own writing.
+### Assumptions (Question, Assumption, Risk)
 
-## Assumptions (Question, Assumption, Risk)
+**1. Assumption 1**  
+- **Question:** What have you considered as a low stock for a current type of book?  
+- **Assumption:** 5 items left for a title will be considered low enough to notify the seller.  
+- **Risk:** The store owner may notify me of their preferred threshold, or I may need to calculate average sales amounts to arrive at a more data-driven number.
 
-> **Instructions (delete before your final push):** list at least 2
-> things your stakeholder didn't say that your code still had to decide,
-> such as what counts as "low stock." For each one, fill in:
-> **Question:** what wasn't specified? **Assumption:** what did you
-> decide? **Risk:** what goes wrong if the assumption is wrong, and how
-> would you check it?
+**2. Assumption 2**  
+- **Question:** What categories sell the most so we can post them at the top?  
+- **Assumption:** Classic books sell decently well, so I will recommend placing that category first.  
+- **Risk:** Pinning the wrong categories at the top creates scrolling friction for staff during customer lookups and may hide high-turnover genres that run out the fastest.
 
-1. Assumption 1
-   - **Question:** What have you considered as a low stock for a current type of book?
-   - **Assumption:** 5 items left for the tittle will be what we assumed to be low enough to notify Seller
-   - **Risk:** Store owner notify me their desired amount, or i calculate average amounts to get a mathematical answer  
-2. Assumption 2
-   - **Question:** what categories sell the most so we post them at the top? 
-   - **Assumption:** Classic books sell decently well so ill recommended that first first place.
-   - **Risk:** Pinning the wrong categories at the top adds scrolling friction for staff during customer lookups and hides high-turnover genres that run out fastest.
+---
 
-## The 3+ edge cases you found and handled
+### The 3+ Edge Cases You Found and Handled
 
-> **Instructions (delete before your final push):** for each one, give
-> the exact line from your data file, what was wrong with it, and what
-> your code does about it. Say whether it skips the line or fixes it. See
-> `data/SOURCE.md` for the full list of edge-case types. You need at
-> least 3 different types.
+1. Line 177: `ADD,Little Women,five,Classic`  
+2. Line 254: `REMOVE,Alice's Adventures in Wonderland,9999`  
+3. Line 58: empty row  
 
-1. line 177, ADD,Little Women,five,Classic
-2. line 254 REMOVE,Alice's Adventures in Wonderland,9999
-3. line 58 empty row
- - For both for edge cases my code shall ignore or implement what is causing the error.
+For these edge cases, my code either ignores the problematic lines or handles the error during validation so that it does not break the print output.
 
-## Function scope
+---
 
-> **Instructions (delete before your final push):** in your own words,
-> why doesn't a variable created inside one of your functions change a
-> variable with the same name somewhere else in the script? What would
-> break if every variable were visible everywhere?
+### Function Scope
 
-_TODO_
+The reason a variable inside a function does not change a variable elsewhere is because it exists only within the function’s local scope (and, in this case, inside a loop). Variables defined inside a loop or function are only accessible while that block of code is running. If the same name were accessible from outside, the program could crash or produce incorrect results because the two variables would hold different values.
 
-## Search complexity: linear scan vs. dict lookup
+---
 
-> **Instructions (delete before your final push):** which data structure
-> holds your items (a list, a dict keyed by name, or something else)? How
-> does `find_item` look an item up by name? Label your `find_item`'s time
-> complexity: O(n) for a linear scan, or O(1) on average for a dict
-> lookup. Then explain, using your own code, what happens to
-> `find_item`'s runtime if the inventory grows from about 25 items to
-> 10,000.
+### Search Complexity: Linear Scan vs. Dict Lookup
 
-_TODO_
+A list is holding my items. What `find_item` does is search through that list. If the item is at the very bottom, it still searches the entire list and checks each line to see if it can locate the requested item. It is simply performing a linear scan: it goes through the items, converts the title to lowercase, and returns the item if it matches. If no match is found, it returns `None`.
 
-## AI-assisted edge-case discovery
+If I use this on a 25-item list and then switch to a 10,000-item list, the function still has to examine all 10,000 items. On average, it will therefore perform roughly 400 times more work. The time complexity of `find_item` is **O(n)**.
 
-> **Instructions (delete before your final push):** your data file has
-> more edge cases than the 3 you need, and real business data has
-> problems nobody planted on purpose. In 1-2 sentences each: what prompt
-> would you give an AI assistant to help you think of more kinds of bad
-> or unexpected input than you found by hand? How would you check its
-> suggestions before trusting them? Name a specific check, not "I'd be
-> careful."
+---
 
-_TODO_
+### AI-Assisted Edge-Case Discovery
 
-## One real AI prompt, checked
+If I had to ask an AI to identify three edge cases, I would say:  
+“Scan through this .txt file, identify the top 3 abnormal lines, and explain how they might affect my code later when creating a processed list.”
 
-> **Instructions (delete before your final push):** paste one prompt you
-> actually used with an AI during this sprint, word for word, in the box
-> below. Then fill in the four lines under it:
->
-> - **Technique:** which technique(s) it uses (Task / Context / Evidence /
->   Output, one-shot, XML tags, plan mode, tests and edge cases), and
->   where each one shows up in the prompt.
-> - **What came back:** the AI's answer, trimmed but not reworded.
-> - **How I checked it:** one concrete check you ran yourself: a case you
->   worked by hand, a test you wrote, or re-running your code on your
->   data file.
-> - **What the check showed:** was the answer right, partly right, or
->   wrong? What did you keep, change or throw out?
->
-> Didn't use AI? Write the prompt you would have used, label it "not
-> sent", and run the same check on your own code instead.
+To actually verify the errors, I would either run the code in my Python file or create a small sandbox, introduce those problematic lines, and inspect the results myself.
 
-```text
-(paste your prompt here)
-```
+---
 
-- **Technique:** _TODO_
-- **What came back:** _TODO_
-- **How I checked it:** _TODO_
-- **What the check showed:** _TODO_
+### One Real AI Prompt, Checked
+
+**Prompt used:**  
+Scan through this .txt file, identify the top 3 abnormal lines, and explain how they might affect my code later when creating a processed list.
+
+- **Technique:** The AI used relevant context and supporting evidence both to substantiate its identification of the error and to enable me to locate the issue independently within the file.
+
+- **What came back:**  
+  Impossible Removals & Nonexistent Books (`REMOVE,Alice's Adventures in Wonderland,9999` and `REMOVE,Nonexistent Item Nobody Ever Added,3`)  
+  - What’s abnormal: One line tries to remove 9999 copies (far more than exist in stock), and other lines attempt to remove books that were never added.  
+  - How it affects the processed list: Removing 9999 without a stock check would turn the inventory count for *Alice’s Adventures in Wonderland* negative (for example, –9975 books) in the final items list.
+
+- **How I checked it:** I used a print statement with a variable to surface whether inconsistencies appeared from these numbers.
+
+- **What the check showed:** The AI’s observation was correct, so I updated my method to ignore quantity values over 100 in order to keep the problem more manageable.
