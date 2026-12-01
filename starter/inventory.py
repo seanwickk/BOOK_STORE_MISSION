@@ -57,7 +57,7 @@ print(read_batch_file("bookstore_transactions.txt"))
 def validate_line(line):
     """ Validating list for edge cases errors"""
 
-    parts = line.strip().split()
+    parts = line.strip().split(",")
 
     if not parts or not parts[0]:
         return False, "Empty space"
@@ -73,7 +73,7 @@ def validate_line(line):
             return False, "String formatting is invalid retry"
             
             
-        if amount <=0:
+        if amount >=100:
             return  False, "value Error amount can not be negative"
         return True, parts
 #####REMOVE#####
@@ -87,10 +87,10 @@ def validate_line(line):
             return False, "String formatting is invalid retry"
             
             
-        if amount <=0:
+        if amount >=100:
             return  False, "value Error amount can not be negative"
         return True, parts
-    return False, "invalid commands"
+
 
 #####SEARCH#####
     if commands == "SEARCH":
@@ -98,16 +98,16 @@ def validate_line(line):
             return False, "False field amount"
         return True, parts
         
-    
+    return False, "invalid command"
 
 
-print(validate_line("SEARCH FOOD"))
-print(validate_line("SEARCH FIVE 5"))
-print(validate_line("ADD Dracula 14 Gothic"))
-print(validate_line("REMOVE Wuthering_Heights 2 classic"))
-print(validate_line("REMOVE Great_Expectations 9"))
+print(validate_line("SEARCH,FOOD"))
+print(validate_line("SEARCH,FIVE,5"))
+print(validate_line("ADD,Dracula,14,Gothic"))
+print(validate_line("REMOVE,Wuthering_Heights,200"))
+print(validate_line("REMOVE,Great_Expectations,9"))
 
-'''
+
 
 
 def process_transactions(lines):
@@ -124,6 +124,34 @@ def process_transactions(lines):
         book = find_item(items, title)
 
         if command == "ADD":
+            title = results[1]
+            amount = int(results[2])
+            category = results[3]
+            if book is None:
+                items.append(Book_Smart(title,amount,category))
+
+            else:
+                book.quantity += amount
+
+        elif command == "REMOVE":
+            title = results[1]
+            amount = int(results[2])
+            if book is None:
+                print("Currently not in ownership of product")
+            else:
+                if amount > book.quantity:
+                    print("Value higher than item in stock")
+                else:
+                    book.quantity -= amount
+
+        elif command == "SEARCH":
+            title = results[1]
+            if book is None:
+                print (f'{title} is not located in data base')
+            else:
+                print(f'The books quanity is {book.quantity} located in {book.category} section')
+
+    return items
 
 
         
@@ -134,18 +162,18 @@ def process_transactions(lines):
     # collection of items, and print a specific message for each line
     # you skip. Return the collection at the end. The full inventory
     # printout is print_summary's job, not this function's.
-    pass
-
-
-def find_item(items, name):
-    """TODO: write your own docstring."""
-    for books in items:
-        if self.name.lower() == name.lower():
-
-    # TODO: implement
     
 
 
+def find_item(items, name):
+    """ Searching through items to find a current item based off name"""
+    for book in items:
+        if book.item.lower() == name.lower(): 
+            return book
+    return None
+    
+
+'''
 def export_to_json(items, filepath="inventory.json"):
     """TODO: write your own docstring. json.dump can't write your objects
     directly, so turn each one into a dict first."""
