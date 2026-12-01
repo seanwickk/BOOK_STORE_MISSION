@@ -92,11 +92,6 @@ def validate_line(line):
     return False, "invalid command"
 
 
-print(validate_line("SEARCH,FOOD"))
-print(validate_line("SEARCH,FIVE,5"))
-print(validate_line("ADD,Dracula,14,Gothic"))
-print(validate_line("REMOVE,Wuthering_Heights,200"))
-print(validate_line("REMOVE,Great_Expectations,9"))
 
 
 
