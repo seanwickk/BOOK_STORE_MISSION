@@ -15,12 +15,7 @@ Before your final push you'll rename this folder to analysis/.
 
 
 class Book_Smart:
-    """
-    TODO: rename this class to something that fits your scenario, and
-    write a real docstring. What does one of these represent? At minimum
-    you'll need a name and a quantity. Add what your stakeholder asked
-    for, not more and not less.
-    """
+    """ Classification of my book"""
 
     def __init__(self,commands,item,quantity,category):
         self.commands = commands
